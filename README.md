@@ -1,7 +1,7 @@
 # EX-NO-13-MESSAGE-AUTHENTICATION-CODE-MAC
 
 ## AIM:
-To implement MESSAGE AUTHENTICATION CODE(MAC)
+To implement MESSAGE AUTHENTICATION CODE(MAC)
 
 ## ALGORITHM:
 
@@ -25,10 +25,63 @@ To implement MESSAGE AUTHENTICATION CODE(MAC)
 5. Security: The security of the MAC relies on the secret key \( K \) and the strength of the hash function \( H \), ensuring that an attacker cannot forge a valid MAC without knowledge of the key.
 
 ## Program:
+```
+#include <stdio.h> 
+#include <string.h> 
+ 
+#define MAC_SIZE 32  
+void computeMAC(const char *key, const char *message, char *mac) { 
+    int key_len = strlen(key); 
+    int msg_len = strlen(message); 
+     
+     
+    for (int i = 0; i < MAC_SIZE; i++) { 
+        mac[i] = key[i % key_len] ^ message[i % msg_len]; // Simple = 
+    } 
+    mac[MAC_SIZE] = '\0'; 
+} 
+ 
+int main() { 
+    char key[100], message[100]; 
+    char mac[MAC_SIZE + 1];  terminator)of received MAC 
+ 
+     
+    printf ("Enter the secret key: "); 
+    scanf("%s", key); 
+ 
+   printf ("Enter the message: "); 
+    scanf("%s", message); 
+ 
+ 
+    computeMAC(key, message, mac); 
+ 
+     
+    prin ("Computed MAC (in hex): "); 
+    for (int i = 0; i < MAC_SIZE; i++) { 
+        printf ("%02x", (unsigned char)mac[i]); // Print each byte as hex 
+    } 
+    printf ("\n"); 
+ 
+    
+    for (int i = 0; i < MAC_SIZE; i++) { 
+        scanf("%02hhx", &receivedMAC[i]); 
+    } 
+ 
+    
+    if (memcmp(mac, receivedMAC, MAC_SIZE) == 0) { 
+        printf ("MAC verifica on successful. Message is authen c.\n"); 
+    } else { 
+        printf ("MAC verifica on failed. Message is not authen c.\n"); 
+    } 
+ 
+    return 0; 
+} 
 
+```
 
 
 ## Output:
+<img width="634" height="449" alt="image" src="https://github.com/user-attachments/assets/7d50d0e0-5d7d-4fcd-b106-397d900ccfbd" />
 
 
 ## Result:
