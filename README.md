@@ -81,7 +81,9 @@ int main() {
 
 
 ## Output:
-<img width="634" height="449" alt="image" src="https://github.com/user-attachments/assets/7d50d0e0-5d7d-4fcd-b106-397d900ccfbd" />
+
+
+![Screenshot 2025-05-10 113935](https://github.com/user-attachments/assets/f40c438d-7ebd-4509-8f37-bd272f75694c)
 
 
 ## Result:
